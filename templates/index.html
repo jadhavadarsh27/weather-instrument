@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Station — Live Weather Instrument</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="skystrip" id="skystrip"></div>
+
+  <main class="panel">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">◎</span>
+        <span class="brand-name">STATION</span>
+        <span class="brand-sub">live weather instrument</span>
+      </div>
+      <form class="search" id="searchForm" autocomplete="off">
+        <input type="text" id="cityInput" placeholder="Enter a city…" aria-label="Search city">
+        <button type="submit" aria-label="Search">→</button>
+        <div class="suggestions" id="suggestions"></div>
+      </form>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="hero-empty" id="heroEmpty">
+        <p>No station selected.</p>
+        <p class="hint">Search a city above to bring the instrument online.</p>
+      </div>
+
+      <div class="hero-data hidden" id="heroData">
+        <div class="hero-left">
+          <div class="place" id="placeName">—</div>
+          <div class="reading">
+            <span class="temp" id="tempValue">--</span>
+            <span class="unit">°C</span>
+          </div>
+          <div class="desc" id="descValue">—</div>
+          <div class="feels">feels like <span id="feelsValue">--</span>°</div>
+        </div>
+
+        <div class="hero-right">
+          <div class="gauge">
+            <div class="gauge-label">wind</div>
+            <svg class="compass" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46" class="compass-ring"/>
+              <text x="50" y="12" class="compass-tick">N</text>
+              <text x="92" y="54" class="compass-tick">E</text>
+              <text x="50" y="94" class="compass-tick">S</text>
+              <text x="8" y="54" class="compass-tick">W</text>
+              <line x1="50" y1="50" x2="50" y2="16" class="compass-needle" id="windNeedle"/>
+              <circle cx="50" cy="50" r="3" class="compass-hub"/>
+            </svg>
+            <div class="gauge-value"><span id="windValue">--</span> km/h</div>
+          </div>
+
+          <div class="gauge-list">
+            <div class="gauge-row">
+              <span class="gauge-row-label">humidity</span>
+              <div class="bar"><div class="bar-fill" id="humidityBar"></div></div>
+              <span class="gauge-row-value" id="humidityValue">--%</span>
+            </div>
+            <div class="gauge-row">
+              <span class="gauge-row-label">pressure</span>
+              <div class="bar"><div class="bar-fill" id="pressureBar"></div></div>
+              <span class="gauge-row-value" id="pressureValue">-- hPa</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast-section hidden" id="hourlySection">
+      <h2 class="section-title"><span class="section-num">01</span> next 24 hours</h2>
+      <canvas id="hourlyChart" height="90"></canvas>
+    </section>
+
+    <section class="forecast-section hidden" id="dailySection">
+      <h2 class="section-title"><span class="section-num">02</span> seven day outlook</h2>
+      <div class="daily-row" id="dailyRow"></div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
